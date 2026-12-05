@@ -1,0 +1,46 @@
+### Get all customers
+GET http://localhost:8080/api/customers
+
+### Filter by name
+GET http://localhost:8080/api/customers?name=bauer
+
+### Get one customer
+GET http://localhost:8080/api/customers/2
+
+### Create customer (201)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john@example.com"
+}
+
+### Update customer (200)
+PUT http://localhost:8080/api/customers/1
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "email": "jane@example.com"
+}
+
+### Delete customer (204)
+DELETE http://localhost:8080/api/customers/3
+
+### Customer not found (404)
+GET http://localhost:8080/api/customers/9999
+
+### Invalid data (400)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": ""
+}
+
+### Info
+GET http://localhost:8080/api/info
