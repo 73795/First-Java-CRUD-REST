@@ -4,7 +4,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 //This class gets  HTTP requests and responds with JSON data
 @RestController
@@ -13,6 +15,16 @@ public class CustomerRestController {
     private final CustomerRepository repository;
     public CustomerRestController(CustomerRepository repository) {
         this.repository = repository;
+    }
+
+    // GET /api/customers/statistics
+    // Returns the total number of customers and the contributor student id
+    @GetMapping("/statistics")
+    public Map<String, Object> getStatistics() {
+        Map<String, Object> result = new HashMap<>();
+        result.put("totalCustomers", repository.count());
+        result.put("contributorStudentId", "73686");
+        return result;
     }
 
     // GET /api/customers
