@@ -44,3 +44,7 @@ Content-Type: application/json
 
 ### Info
 GET http://localhost:8080/api/info
+
+
+### Statistics
+GET http://localhost:8080/api/customers/statistics
